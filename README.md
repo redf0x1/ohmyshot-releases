@@ -11,7 +11,16 @@ Beautiful screenshot beautifier for macOS, Windows, and Linux.
   <img src="https://ohmyshot.app/assets/images/screenshots/optimized/ohmyshot-banner.png" alt="OhMyShot - Screenshot Beautifier" width="100%">
 </p>
 
-### What's New in v1.26.3
+### What's New in v2.0.0
+
+- **Rebuilt as a native app** — Replaces v1.26.3 in place while keeping your settings, shortcuts, and templates.
+- **Auto-privacy** — Finds emails, phone numbers, API keys, card numbers, IP addresses, and file paths on your device and hides them on export.
+- **Storyboard & Compare** — Combine shots into a numbered guide or compare two shots side by side or with a sliding divider.
+- **Command palette, MP4 recording & pixel ruler** — Press `Cmd+K` / `Ctrl+K` for any action, record MP4 video with optional cursor zoom, and measure pixel gaps.
+- **Updated shortcuts** — Scrolling capture is now `Cmd+Option+8` (`Ctrl+Alt+8`), and GIF recording is `Cmd+Option+0` (`Ctrl+Alt+0`).
+- **Good to know** — Custom image watermarks and wallpapers added in v1 need to be added again. `.msi` and `.rpm` packages are removed; use `.exe` on Windows and `.AppImage` or `.deb` on Linux. See the [v2.0.0 release notes](https://github.com/redf0x1/ohmyshot-releases/releases/tag/v2.0.0).
+
+### v1.26.3 Highlights
 
 - **More reliable post-copy handling** — Improved the step that hides the editor after copying, with better diagnostics if it fails.
 - **macOS text recognition recovery** — When system recognition fails, an offline English backup is available. Normal system recognition keeps its existing language support.
@@ -91,7 +100,10 @@ Beautiful screenshot beautifier for macOS, Windows, and Linux.
 | ⌘⌥5 | Quick Capture Mode |
 | ⌘⌥6 | Capture & Beautify |
 | ⌘⌥7 | Capture & Translate |
+| ⌘⌥8 | Scrolling Capture |
 | ⌘⌥9 | Quick Markup |
+| ⌘⌥0 | GIF Recording |
+| ⌘K | Command Palette |
 | E | Toggle Edit Panel |
 | X | Toggle Export Panel |
 | M | Toggle Minimal Mode |
@@ -100,17 +112,14 @@ Beautiful screenshot beautifier for macOS, Windows, and Linux.
 
 ## Download
 
-### Latest Release: v1.26.3
+### Latest Release: v2.0.0
 
 | Platform | Download |
 |----------|----------|
-| macOS (Apple Silicon) | [GitHub](https://github.com/redf0x1/ohmyshot-releases/releases/download/v1.26.3/OhMyShot_1.26.3_aarch64.dmg) · [CDN](https://dl.ohmyshot.app/v1.26.3/OhMyShot_1.26.3_aarch64.dmg) |
-| macOS (Intel) | [GitHub](https://github.com/redf0x1/ohmyshot-releases/releases/download/v1.26.3/OhMyShot_1.26.3_x64.dmg) · [CDN](https://dl.ohmyshot.app/v1.26.3/OhMyShot_1.26.3_x64.dmg) |
-| Windows (Installer) | [GitHub](https://github.com/redf0x1/ohmyshot-releases/releases/download/v1.26.3/OhMyShot_1.26.3_x64-setup.exe) · [CDN](https://dl.ohmyshot.app/v1.26.3/OhMyShot_1.26.3_x64-setup.exe) |
-| Windows (MSI) | [GitHub](https://github.com/redf0x1/ohmyshot-releases/releases/download/v1.26.3/OhMyShot_1.26.3_x64_en-US.msi) · [CDN](https://dl.ohmyshot.app/v1.26.3/OhMyShot_1.26.3_x64_en-US.msi) |
-| Linux (AppImage) | [GitHub](https://github.com/redf0x1/ohmyshot-releases/releases/download/v1.26.3/OhMyShot_1.26.3_amd64.AppImage) · [CDN](https://dl.ohmyshot.app/v1.26.3/OhMyShot_1.26.3_amd64.AppImage) |
-| Linux (Debian/Ubuntu) | [GitHub](https://github.com/redf0x1/ohmyshot-releases/releases/download/v1.26.3/OhMyShot_1.26.3_amd64.deb) · [CDN](https://dl.ohmyshot.app/v1.26.3/OhMyShot_1.26.3_amd64.deb) |
-| Linux (Fedora/RHEL) | [GitHub](https://github.com/redf0x1/ohmyshot-releases/releases/download/v1.26.3/OhMyShot-1.26.3-1.x86_64.rpm) · [CDN](https://dl.ohmyshot.app/v1.26.3/OhMyShot-1.26.3-1.x86_64.rpm) |
+| macOS (Universal — Apple Silicon & Intel) | [GitHub](https://github.com/redf0x1/ohmyshot-releases/releases/download/v2.0.0/OhMyShot_2.0.0_universal.dmg) · [CDN](https://dl.ohmyshot.app/v2.0.0/OhMyShot_2.0.0_universal.dmg) |
+| Windows (Installer) | [GitHub](https://github.com/redf0x1/ohmyshot-releases/releases/download/v2.0.0/OhMyShot_2.0.0_x64-setup.exe) · [CDN](https://dl.ohmyshot.app/v2.0.0/OhMyShot_2.0.0_x64-setup.exe) |
+| Linux (AppImage) | [GitHub](https://github.com/redf0x1/ohmyshot-releases/releases/download/v2.0.0/OhMyShot_2.0.0_amd64.AppImage) · [CDN](https://dl.ohmyshot.app/v2.0.0/OhMyShot_2.0.0_amd64.AppImage) |
+| Linux (Debian/Ubuntu) | [GitHub](https://github.com/redf0x1/ohmyshot-releases/releases/download/v2.0.0/OhMyShot_2.0.0_amd64.deb) · [CDN](https://dl.ohmyshot.app/v2.0.0/OhMyShot_2.0.0_amd64.deb) |
 
 > ⚠️ **Windows safety**: A SmartScreen reputation warning is different from an antivirus threat alert. If Windows Security reports a threat, do not bypass it or add an exclusion; see [issue #97](https://github.com/redf0x1/ohmyshot-releases/issues/97).
 
@@ -137,12 +146,11 @@ Beautiful screenshot beautifier for macOS, Windows, and Linux.
 #### Linux
 ```bash
 # Debian/Ubuntu
-sudo dpkg -i OhMyShot_1.26.3_amd64.deb
+sudo dpkg -i OhMyShot_2.0.0_amd64.deb
 
-# Fedora/RHEL
-sudo rpm -i OhMyShot-1.26.3-1.x86_64.rpm
-
-
+# AppImage
+chmod +x OhMyShot_2.0.0_amd64.AppImage
+./OhMyShot_2.0.0_amd64.AppImage
 ```
 
 ## Privacy

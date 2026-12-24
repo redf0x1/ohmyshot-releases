@@ -2,10 +2,36 @@
 
 All notable changes to OhMyShot will be documented in this file.
 
+## [2.0.0] - 2026-12-24
+
+OhMyShot 2.0 is rebuilt from scratch as a native app. It replaces 1.26.3 in place and brings your settings, shortcuts and templates with it.
+
+### New
+- Turn on Auto-privacy to find emails, phone numbers, API keys, card numbers, IP addresses and file paths on your device and hide them in everything you export.
+- Storyboard puts several shots into one numbered guide. Compare shows two shots side by side or under a sliding divider, with the changes marked.
+- Press Cmd+K or Ctrl+K to find any action.
+- Record a region as MP4 video, with optional zoom that follows the pointer.
+- Measure gaps on screen with the pixel ruler.
+
+### Changes
+- Scrolling capture follows the page as you scroll. The shortcut is now Cmd+Option+8 (Ctrl+Alt+8 on Windows and Linux).
+- Record GIF is now Cmd+Option+0 (Ctrl+Alt+0).
+- Regions, recordings and scrolling captures are picked on the display your pointer is on, also above full-screen apps.
+- Enter finishes a text label. Shift+Enter or Ctrl+Enter starts a new line.
+- Exported images carry a small, faint "ohmyshot.app" in a corner. You can turn it off for free in the Export panel.
+
+### Fixes
+- Scrolling captures no longer lose the last lines when the final scroll was short, or a section when a short scroll was followed by a long one.
+- Text recognition on Mac switches to a backup reader when the system's main one fails, so copying text and Auto-privacy keep working. The backup reads Latin letters without accents.
+
+### Good to know
+- Image watermarks and wallpapers you added in version 1 need to be added again.
+- There is no .msi or .rpm package for 2.0. Use the .exe installer on Windows, and the AppImage or .deb on Linux.
+
 ## [1.26.3] - 2026-10-25
 
 ### Improvements
-- Improved the window-hiding step after copying, without reporting a successful copy as failed if hiding the editor fails.
+- Copy and Close now uses the app's hide-to-tray handling and records failures in the post-copy window step without treating a successful copy as failed.
 - macOS text recognition can recover when the system recognition service fails. The offline backup currently recognizes English; normal system recognition retains its existing language support.
 
 ### Follow-up verification
@@ -32,25 +58,54 @@ All notable changes to OhMyShot will be documented in this file.
 ## [1.26.0] - 2026-08-11
 
 ### New Features
-- Added Quick Markup so a selected area can be annotated, copied, or saved without opening the full editor.
-- Added Select, Arrow, Rectangle, Pen, Text, Blur/Pixelate, Crop, Undo, and Redo controls to Quick Markup.
-- Added a configurable Quick Markup shortcut and localized its labels across all supported languages.
+- Added Quick Markup from the global shortcut, tray, and capture toolbars so a selected area can be cropped, annotated, copied, or saved without opening the full editor.
+- Added a fixed-source macOS Quick Markup picker that captures the selected image without first writing it to the clipboard.
+- Added a dedicated Quick Markup surface with Select, Arrow, Rectangle, Pen, Text, and Blur/Pixelate tools plus contextual color/width controls.
+- Added Quick Markup Undo, Redo, Cancel, Save, and Copy & Close actions with keyboard shortcuts and the same annotation document behavior used by the full editor.
+- Added a configurable Quick Markup global shortcut and surfaced it consistently in Settings, shortcut help, tray actions, and capture entry points.
+- Added localized Quick Markup labels, messages, tooltips, and shortcut copy across all supported app locales.
 
 ### Improvements
-- Quick Markup uses the same annotation behavior as the full editor for consistent output.
-- Quick Markup controls adapt around the selected image and stay readable near screen edges.
+- Copy and Save now flatten the current crop and annotations exactly once, with Quick Save using the same destination and filename settings as the main editor.
+- Capture cancellation, timeouts, helper failures, and unexpected window closure now retain one owned session until native work and private temporary data are cleaned up.
+- Quick Markup now shares the editor's annotation rendering/export core so text, shapes, arrows, freehand marks, blur effects, crops, and history stay visually and behaviorally consistent.
+- Quick Markup text editing now preserves drafts and selection/history state across tool changes, interaction locks, cancelled gestures, and undo/redo boundaries.
+- Quick Markup controls now use compact adaptive placement that avoids the selected image, keeps action/tool rows separated, and maintains stable tooltip spacing near screen edges.
+- Capture admission is now coordinated across region, window, screen, OCR, Quick Capture, Translate, Beautify, GIF, Scroll, and Quick Markup so only the exact active workflow owns capture state.
+- macOS OCR, Quick Capture, and Quick Markup native pickers now run under one supervised worker boundary with exact request/session/action ownership, bounded terminal watching, and deterministic reaping.
+- Image clipboard writes now run through a supervised helper process with private operation-scoped payloads, bounded progress/timeout handling, and identity-safe cleanup.
+- Capture and clipboard cleanup now use exact operation/session ownership, single-flight cleanup execution, idempotent retries, and next-capture reconciliation instead of relying on a surviving webview.
+- Capture completion restores the previous focus only after the exact terminal cleanup has finished, including Quick Markup Copy, Save, Cancel, and window-destruction paths.
+- Support tracing now records terminal macOS picker, worker, clipboard, finalization, cleanup, retry, and reconciliation outcomes without logging screenshot bytes, clipboard payloads, or private file paths.
 
 ### Fixes
-- Fixed repeated capture shortcuts becoming blocked after Quick Markup Copy, Save, Cancel, or window close.
-- Fixed Quick Markup toolbar overlap, action spacing, and tooltip placement in constrained layouts.
-- Fixed annotation export edge cases that could include editor-only controls in copied or saved images.
+- Fixed repeated macOS OCR, Quick Capture, and Quick Markup shortcuts so pressing the same shortcut again cleanly cancels the active picker and the next capture starts immediately.
+- Prevented a different capture shortcut from interrupting an already active native picker.
+- Fixed Quick Markup Copy & Close leaving a capture lease behind after clipboard delivery, so OCR, Quick Capture, Quick Markup, and standard capture can start immediately afterward without restarting the app.
+- Fixed terminal-proven macOS picker timeouts retaining capture ownership after the native child had already been reaped; unreaped timeouts now keep the exact lease until backend terminal proof arrives.
+- Fixed late native picker terminals, pre-bind cancellation, and cancellation races so stale or duplicate completion cannot release a newer capture or surface a false failure.
+- Fixed pending native worker cancellation so the latest cancellation intent is preserved, watched for a bounded period, and reconciled at the next capture boundary if terminal proof arrives late.
+- Fixed Quick Markup cleanup retries being tied to broad clipboard state; Copy now waits only for its own clipboard operation, while Save/Cancel no longer wait for unrelated clipboard work.
+- Fixed exhausted Quick Markup cleanup retries permanently blocking future capture; the next capture now resumes the exact retained cleanup reservation before admission.
+- Fixed transient failures in overlay/window cleanup, clipboard payload cleanup, focus restoration, or terminal settlement from replaying an already-completed Copy/Save side effect.
+- Fixed Quick Markup window-destruction races so the same terminal cleanup is reserved once and duplicate destruction/finalization callbacks cannot double-clean the session.
+- Fixed clipboard helper post-delivery failures being reported as retryable copy failures after the image was already written; acknowledged delivery now stays delivered and unreaped helper cleanup reconciles without copying again.
+- Fixed clipboard payload cleanup so a finished unreaped helper is reaped only for its exact operation and unrelated clipboard operations remain untouched.
+- Fixed non-macOS window auto-copy changing an already-delivered terminal into `deliveryFailed` when cleanup or a later UI step failed.
+- Fixed missing `capture.macos.picker_finished` support traces on supervisor error branches, including timeout/error outcomes, while keeping terminal details sanitized.
+- Fixed annotation export readiness and fallback handling so decorated Quick Markup output stays source-relative and editor-only controls do not leak into copied/saved images.
+- Fixed Quick Markup history and selection edge cases, including orphaned selections, stale snapshots, text-settlement races, and cancelled gesture state.
+- Fixed Quick Markup toolbar overlap, compact action spacing, and tooltip geometry near constrained crop/window layouts.
 
 ## [1.25.9] - 2026-07-30
 
 ### Fixes
-- Fixed macOS OCR and Quick Capture shortcuts so selection starts after the shortcut keys are released, including repeated captures.
-- Kept OCR and Quick Capture results distinct: OCR copies text, while Quick Capture copies the selected image.
-- Fixed repeated Windows region captures sometimes losing the selected screenshot.
+- Fixed macOS OCR and Quick Capture shortcuts so region selection starts only after the shortcut keys are released, including repeated captures.
+- Kept macOS OCR and Quick Capture results distinct: OCR copies extracted text, while Quick Capture copies the selected image.
+- Fixed Windows region capture losing its screenshot while the selection overlay closes, which could show “Screenshot data unavailable” on repeated captures.
+
+### Improvements
+- Made capture diagnostics safe for concurrent shortcut and capture events so support logs remain readable during repeated attempts.
 
 ## [1.25.8] - 2026-07-28
 
@@ -116,28 +171,28 @@ All notable changes to OhMyShot will be documented in this file.
 
 ## [1.25.0] - 2026-06-16
 
-### New Features
-- Added annotation style defaults so users can save current text, shape, and arrow styling for the next annotation.
-- Added solid, dashed, and dotted line styles for arrows, lines, rectangles, and ellipses.
-- Added curved arrows with an adjustable control point.
-- Added a canvas watermark tool for text and image watermarks with resize, rotation, opacity, and reposition controls.
+### ✨ New Features
+- Added annotation style defaults so users can save current text, shape, and arrow styling for the next annotation
+- Added solid, dashed, and dotted line styles for arrows, lines, rectangles, and ellipses
+- Added curved arrows with an adjustable control point
+- Added a canvas watermark tool for text and image watermarks with resize, rotation, opacity, and reposition controls
 
-### Improvements
-- Watermark position now carries through templates, batch export, and regular export.
-- Copy buttons now make it clear when the window will close after copying.
-- Added Vietnamese copy for the new annotation, line style, and watermark controls.
+### 🔧 Improvements
+- Watermark position now carries through templates, batch export, and regular export
+- Copy buttons now make it clear when the window will close after copying
+- Added Vietnamese copy for the new annotation, line style, and watermark controls
 
-### Fixes
-- Export now hides editor-only handles and transformers so watermark and curved-arrow controls do not appear in saved images.
+### 🐛 Fixes
+- Export now hides editor-only handles and transformers so watermark and curved-arrow controls do not appear in saved images
 
 ## [1.24.0] - 2026-05-07
 
-### Improvements
-- New capture options: choose how full-screen capture behaves and whether region capture happens instantly or lets you adjust first.
-- Added a subtle, localized auto-bot.io credit line in the app.
+### ✨ Improvements
+- New capture options: choose how full-screen capture behaves and whether region capture happens instantly or lets you adjust first
+- Added a subtle, localized auto-bot.io credit line in the app
 
-### Fixes
-- Improved Linux/Wayland window capture so picking and returning to the app works more reliably.
+### 🐛 Fixes
+- Improved Linux/Wayland window capture so picking and returning to the app works more reliably
 
 ## [1.23.0] - 2026-04-08
 
@@ -407,13 +462,13 @@ All notable changes to OhMyShot will be documented in this file.
 ## [1.11.1] - 2026-02-20
 
 ### Fixed
-- Fixed region capture not showing screenshot on Windows (Fixed duplicate data encoding when processing images) (#38)
+- Fixed region capture not showing screenshot on Windows (#38)
 - Fixed number input spinners showing ugly native browser controls
 - Fixed bottom bar content overflowing into "Select an annotation to edit" status text
 - Fixed floating edit/export panels overlapping bottom settings bar
 
 ### Improved
-- Added Compact mode for slider controls in bottom toolbar (horizontal single-row layout)
+- Added compact mode for slider controls in bottom toolbar (horizontal single-row layout)
 - Added CSS overflow protections across toolbar components
 
 ## [1.11.0] - 2026-02-17
@@ -661,7 +716,7 @@ This release brings a completely reimagined editing experience. We've rebuilt th
 ## [1.2.0] - 2026-01-22
 
 ### Added
-- **OCR Text Extraction**: Extract text from screenshots with fast on-device text recognition (Live Text style)
+- **OCR Text Extraction**: Extract text from screenshots (Live Text style)
   - Press `Shift+T` to enter text selection mode
   - Word-level selection with blue highlight overlay
 - **QR Code Detection**: Scan and decode QR codes from screenshots automatically
