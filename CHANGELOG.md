@@ -2,6 +2,33 @@
 
 All notable changes to OhMyShot will be documented in this file.
 
+## [2.0.2] - 2026-12-25
+
+### New
+- Storyboard: set how wide the frame and the gaps between shots are, down to zero for shots that sit edge to edge.
+- Storyboard: switch the arrows off, and pick the size of the titles or hide them.
+
+### Changes
+- Callout (`K`) now works the way PDF apps do: press on the thing you want to point at, drag to where the text goes, let go and type. A single click still places a callout right away.
+- Storyboards start with a slimmer frame, closer shots and smaller titles. A shot without a title shows only its number.
+
+### Fixes
+- Windows: a capture shortcut no longer turns the screen white. Before, OhMyShot's own window could cover the display, so you could not see what you wanted to capture. Now your screen stays as it is until you can select on it, and OhMyShot comes back only when it can show the new picture. Install the update and use your shortcuts as before.
+- A quick drag now selects exactly from where you pressed to where you let go. Before, the region could start late or end short.
+- A callout's bubble and pointer are now one smooth shape with the text in its middle. The bubble grows with your text and never covers what it points at.
+- A message that appears or fades while you draw or type, such as "Copied", no longer cancels the drag or takes the keyboard away from your text.
+- When nothing could be captured, Windows and Linux no longer show a message about the Mac's Screen Recording permission.
+
+## [2.0.1] - 2026-12-24
+
+### New
+- Added Polyline tool (`P`) to draw continuous multi-segment lines without lifting, with Shift 45-degree angle snapping, Backspace to undo the last vertex, Enter or double-click to finish, and per-vertex editing in Select mode.
+- Added Size slider (`20–80 px`) for Step Number badges, configurable for both new and selected badges and persisted across restarts.
+
+### Fixes
+- Fixed Callout (`K`) so clicking or dragging directly on the canvas immediately places the speech bubble and opens inline text editing with Vietnamese IME support, Shift+Enter multiline, Size adjustment (`14–72 pt`), double-click re-editing, and a draggable pointer tail handle.
+- Fixed multiline vertical centering inside Callout bubbles.
+
 ## [2.0.0] - 2026-12-24
 
 OhMyShot 2.0 is rebuilt from scratch as a native app. It replaces 1.26.3 in place and brings your settings, shortcuts and templates with it.

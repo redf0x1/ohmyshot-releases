@@ -11,7 +11,20 @@ Beautiful screenshot beautifier for macOS, Windows, and Linux.
   <img src="https://ohmyshot.app/assets/images/screenshots/optimized/ohmyshot-banner.png" alt="OhMyShot - Screenshot Beautifier" width="100%">
 </p>
 
-### What's New in v2.0.0
+### What's New in v2.0.2
+
+- **No more white screen on Windows** — When you press a capture shortcut, your screen stays as it is until you can select on it. OhMyShot comes back only when it can show the new picture.
+- **Callouts like in PDF apps** — Press on the thing you want to point at, drag to where the text goes, let go and type. The bubble and its pointer are one smooth shape.
+- **Storyboards your way** — Set the frame and the gaps between shots, down to zero, switch the arrows off, and choose the size of the titles.
+- **Exact quick drags** — A fast drag selects exactly from where you pressed to where you let go. See the [v2.0.2 release notes](https://github.com/redf0x1/ohmyshot-releases/releases/tag/v2.0.2).
+
+### v2.0.1 Highlights
+
+- **Connected lines** — Press `P` to draw a line through several points, hold `Shift` for 45-degree angles, and press `Enter` to finish.
+- **Step number size** — Make step badges larger or smaller, before or after you place them.
+- **Callouts on the picture** — Click or drag on the picture to place a callout and type right there.
+
+### v2.0.0 Highlights
 
 - **Rebuilt as a native app** — Replaces v1.26.3 in place while keeping your settings, shortcuts, and templates.
 - **Auto-privacy** — Finds emails, phone numbers, API keys, card numbers, IP addresses, and file paths on your device and hides them on export.
@@ -112,14 +125,14 @@ Beautiful screenshot beautifier for macOS, Windows, and Linux.
 
 ## Download
 
-### Latest Release: v2.0.0
+### Latest Release: v2.0.2
 
 | Platform | Download |
 |----------|----------|
-| macOS (Universal — Apple Silicon & Intel) | [GitHub](https://github.com/redf0x1/ohmyshot-releases/releases/download/v2.0.0/OhMyShot_2.0.0_universal.dmg) · [CDN](https://dl.ohmyshot.app/v2.0.0/OhMyShot_2.0.0_universal.dmg) |
-| Windows (Installer) | [GitHub](https://github.com/redf0x1/ohmyshot-releases/releases/download/v2.0.0/OhMyShot_2.0.0_x64-setup.exe) · [CDN](https://dl.ohmyshot.app/v2.0.0/OhMyShot_2.0.0_x64-setup.exe) |
-| Linux (AppImage) | [GitHub](https://github.com/redf0x1/ohmyshot-releases/releases/download/v2.0.0/OhMyShot_2.0.0_amd64.AppImage) · [CDN](https://dl.ohmyshot.app/v2.0.0/OhMyShot_2.0.0_amd64.AppImage) |
-| Linux (Debian/Ubuntu) | [GitHub](https://github.com/redf0x1/ohmyshot-releases/releases/download/v2.0.0/OhMyShot_2.0.0_amd64.deb) · [CDN](https://dl.ohmyshot.app/v2.0.0/OhMyShot_2.0.0_amd64.deb) |
+| macOS (Universal — Apple Silicon & Intel) | [GitHub](https://github.com/redf0x1/ohmyshot-releases/releases/download/v2.0.2/OhMyShot_2.0.2_universal.dmg) · [CDN](https://dl.ohmyshot.app/v2.0.2/OhMyShot_2.0.2_universal.dmg) |
+| Windows (Installer) | [GitHub](https://github.com/redf0x1/ohmyshot-releases/releases/download/v2.0.2/OhMyShot_2.0.2_x64-setup.exe) · [CDN](https://dl.ohmyshot.app/v2.0.2/OhMyShot_2.0.2_x64-setup.exe) |
+| Linux (AppImage) | [GitHub](https://github.com/redf0x1/ohmyshot-releases/releases/download/v2.0.2/OhMyShot_2.0.2_amd64.AppImage) · [CDN](https://dl.ohmyshot.app/v2.0.2/OhMyShot_2.0.2_amd64.AppImage) |
+| Linux (Debian/Ubuntu) | [GitHub](https://github.com/redf0x1/ohmyshot-releases/releases/download/v2.0.2/OhMyShot_2.0.2_amd64.deb) · [CDN](https://dl.ohmyshot.app/v2.0.2/OhMyShot_2.0.2_amd64.deb) |
 
 > ⚠️ **Windows safety**: A SmartScreen reputation warning is different from an antivirus threat alert. If Windows Security reports a threat, do not bypass it or add an exclusion; see [issue #97](https://github.com/redf0x1/ohmyshot-releases/issues/97).
 
@@ -146,11 +159,11 @@ Beautiful screenshot beautifier for macOS, Windows, and Linux.
 #### Linux
 ```bash
 # Debian/Ubuntu
-sudo dpkg -i OhMyShot_2.0.0_amd64.deb
+sudo dpkg -i OhMyShot_2.0.2_amd64.deb
 
 # AppImage
-chmod +x OhMyShot_2.0.0_amd64.AppImage
-./OhMyShot_2.0.0_amd64.AppImage
+chmod +x OhMyShot_2.0.2_amd64.AppImage
+./OhMyShot_2.0.2_amd64.AppImage
 ```
 
 ## Privacy
