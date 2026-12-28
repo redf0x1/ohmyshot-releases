@@ -1,14 +1,15 @@
 # OhMyShot — Screenshot Beautifier for Windows, macOS & Linux
 
 [![Latest Release](https://img.shields.io/github/v/release/redf0x1/ohmyshot-releases?label=Latest%20Release)](https://github.com/redf0x1/ohmyshot-releases/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/redf0x1/ohmyshot-releases/total?label=Downloads)](https://github.com/redf0x1/ohmyshot-releases/releases)
 [![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-blue)](https://ohmyshot.app)
 [![Languages](https://img.shields.io/badge/languages-19-green)](https://ohmyshot.app)
 
-Beautiful screenshot beautifier for macOS, Windows, and Linux.
+Capture your screen, mark what matters and hide private details before sharing. Free for Windows, macOS and Linux.
+
+**[Download OhMyShot](#download)** · [Watch the demo](https://www.youtube.com/watch?v=vC5QCDdPKFU) · [Website](https://ohmyshot.app/)
 
 <p align="center">
-  <img src="https://ohmyshot.app/assets/images/screenshots/optimized/ohmyshot-banner.png" alt="OhMyShot - Screenshot Beautifier" width="100%">
+  <a href="https://www.youtube.com/watch?v=vC5QCDdPKFU"><img src="assets/ohmyshot-social.jpg" alt="Watch the OhMyShot screenshot and annotation demo" width="100%"></a>
 </p>
 
 ### What's New in v2.0.2
@@ -104,24 +105,21 @@ Beautiful screenshot beautifier for macOS, Windows, and Linux.
 
 ## Keyboard Shortcuts
 
-| Shortcut | Action |
-|----------|--------|
-| ⌘⌥1 | Screenshot full screen capture |
-| ⌘⌥2 | Screenshot region capture |
-| ⌘⌥3 | Screenshot window capture |
-| ⌘⌥4 | OCR Direct Capture (select & extract text) |
-| ⌘⌥5 | Quick Capture Mode |
-| ⌘⌥6 | Capture & Beautify |
-| ⌘⌥7 | Capture & Translate |
-| ⌘⌥8 | Scrolling Capture |
-| ⌘⌥9 | Quick Markup |
-| ⌘⌥0 | GIF Recording |
-| ⌘K | Command Palette |
-| E | Toggle Edit Panel |
-| X | Toggle Export Panel |
-| M | Toggle Minimal Mode |
-| [ | Collapse/Expand Toolbar |
-| ? | Show all shortcuts |
+These are the defaults. Check **Settings > Shortcuts** for your current keys.
+
+| Action | macOS | Windows / Linux |
+|--------|-------|-----------------|
+| Capture fullscreen | `Cmd+Option+1` | `Ctrl+Alt+1` |
+| Capture region | `Cmd+Option+2` | `Ctrl+Alt+2` |
+| Capture window | `Cmd+Option+3` | `Ctrl+Alt+3` |
+| Copy text from screen | `Cmd+Option+4` | `Ctrl+Alt+4` |
+| Quick Access | `Cmd+Option+5` | `Ctrl+Alt+5` |
+| Open Studio | `Cmd+Option+6` | `Ctrl+Alt+6` |
+| Translate screen text | `Cmd+Option+7` | `Ctrl+Alt+7` |
+| Scrolling capture | `Cmd+Option+8` | `Ctrl+Alt+8` |
+| Quick markup | `Cmd+Option+9` | `Ctrl+Alt+9` |
+| Record GIF | `Cmd+Option+0` | `Ctrl+Alt+0` |
+| Command palette in Studio | `Cmd+K` | `Ctrl+K` |
 
 ## Download
 
