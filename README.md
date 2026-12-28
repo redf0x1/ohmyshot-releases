@@ -4,7 +4,7 @@
 [![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-blue)](https://ohmyshot.app)
 [![Languages](https://img.shields.io/badge/languages-19-green)](https://ohmyshot.app)
 
-Capture your screen, mark what matters and hide private details before sharing. Free for Windows, macOS and Linux.
+Capture your screen, mark what matters and hide private details before sharing. **100% free forever** on Windows, macOS and Linux.
 
 **[Download OhMyShot](#download)** · [Watch the demo](https://www.youtube.com/watch?v=vC5QCDdPKFU) · [Website](https://ohmyshot.app/)
 
