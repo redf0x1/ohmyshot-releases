@@ -92,13 +92,13 @@ Capture your screen, mark what matters and hide private details before sharing. 
 ## Feature Showcase
 
 <p align="center">
-  <img src="https://ohmyshot.app/assets/images/showcase/gallery-01-gradients-full.%77ebp" alt="Gradient Backgrounds" width="600">
+  <img src="assets/ohmyshot-v2-gradient.jpg" alt="OhMyShot frames a yellow lamp with a red-to-violet gradient" width="600">
   <br>
   <em>Professional gradient backgrounds</em>
 </p>
 
 <p align="center">
-  <img src="https://ohmyshot.app/assets/images/showcase/gallery-02-wallpapers-full.%77ebp" alt="Wallpaper Backgrounds" width="600">
+  <img src="assets/ohmyshot-v2-wallpaper.jpg" alt="OhMyShot uses an island photo as the background for a ferry booking" width="600">
   <br>
   <em>Custom wallpaper backgrounds</em>
 </p>
