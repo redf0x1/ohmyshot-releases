@@ -2,6 +2,28 @@
 
 All notable changes to OhMyShot will be documented in this file.
 
+## [2.1.0] - 2027-01-01
+
+### New
+- **Region to clipboard**: press `Cmd+Option+5` on Mac or `Ctrl+Alt+5` on Windows and Linux, select an area, then paste it into the app you're using. The editor stays out of the way. For Quick Access, add `Shift` to that shortcut.
+- In **Settings > After capture**, choose **Open**, **Copy and open**, or **Copy only** for region, window and fullscreen captures.
+- In **Settings > Capture**, set **Region selection** to **Adjust**. Move the selection, drag its edges or type its width and height. Press `Enter` to capture or `Esc` to cancel. Choose **Quick** to capture as soon as you finish dragging.
+- On a multi-monitor desktop, choose a display from a preview or capture all displays in one picture. On Wayland, the desktop handles the choice.
+
+### Changes
+- Click the number beside a slider to type an exact value. Use the arrow keys for small adjustments.
+- Open several pictures at once, or copy image files in your file manager and paste them into OhMyShot.
+- Compare can line up two captures of the same page. Zoom in and drag the divider to inspect a change without an outline covering the text.
+- The recording bar shows elapsed time and can be dragged between its buttons. Screenshot and recording names use your local time.
+
+### Fixes
+- Windows: a slow capture could briefly show an empty editor. OhMyShot now waits for the preview before bringing the editor back. If the selection screen cannot load, you can retry the shortcut without reopening the editor.
+- Windows: fullscreen capture could join every monitor when you wanted just one. After updating, press `Ctrl+Alt+1` and pick a preview. If you prefer a fixed choice, set **Fullscreen** to **Primary**, **Cursor** or **All** in **Settings > Capture**.
+- Windows: after a copy-only capture, the editor stays in place and the keyboard returns to the app you were using.
+- Mac: selecting a region over a full-screen app no longer takes you away from that app. You can paste a filename in the Save dialog again.
+- Privacy masks cover the full drag. In Compare, areas hidden in either picture are hidden in both, including when you save them separately or automatically copy or upload a new capture.
+- If a GIF or MP4 fails to save, you can try again. A late save no longer marks newer edits as saved, and a late upload link no longer replaces a newer copy.
+
 ## [2.0.2] - 2026-12-25
 
 ### New
@@ -101,7 +123,7 @@ OhMyShot 2.0 is rebuilt from scratch as a native app. It replaces 1.26.3 in plac
 - Capture admission is now coordinated across region, window, screen, OCR, Quick Capture, Translate, Beautify, GIF, Scroll, and Quick Markup so only the exact active workflow owns capture state.
 - macOS OCR, Quick Capture, and Quick Markup native pickers now run under one supervised worker boundary with exact request/session/action ownership, bounded terminal watching, and deterministic reaping.
 - Image clipboard writes now run through a supervised helper process with private operation-scoped payloads, bounded progress/timeout handling, and identity-safe cleanup.
-- Capture and clipboard cleanup now use exact operation/session ownership, single-flight cleanup execution, idempotent retries, and next-capture reconciliation instead of relying on a surviving webview.
+- If a capture window closes unexpectedly, OhMyShot can finish cleaning up temporary capture and clipboard data when you next take a screenshot.
 - Capture completion restores the previous focus only after the exact terminal cleanup has finished, including Quick Markup Copy, Save, Cancel, and window-destruction paths.
 - Support tracing now records terminal macOS picker, worker, clipboard, finalization, cleanup, retry, and reconciliation outcomes without logging screenshot bytes, clipboard payloads, or private file paths.
 

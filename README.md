@@ -6,15 +6,21 @@
 
 Capture your screen, mark what matters and hide private details before sharing. **100% free forever** on Windows, macOS and Linux.
 
-**[Download OhMyShot](#download)** · [Watch the demo](https://www.youtube.com/watch?v=vC5QCDdPKFU) · [Website](https://ohmyshot.app/)
+**[Download OhMyShot](#download)** · [Watch the demo](https://ohmyshot.app/#video-showcase) · [Website](https://ohmyshot.app/)
 
 <p align="center">
-  <a href="https://www.youtube.com/watch?v=vC5QCDdPKFU"><img src="assets/ohmyshot-social.jpg" alt="Watch the OhMyShot screenshot and annotation demo" width="100%"></a>
+  <a href="https://ohmyshot.app/#video-showcase"><img src="assets/ohmyshot-social.jpg" alt="Watch the OhMyShot annotation and comparison demo" width="100%"></a>
 </p>
 
-### What's New in v2.0.2
+### What's New in v2.1.0
 
-- **No more white screen on Windows** — When you press a capture shortcut, your screen stays as it is until you can select on it. OhMyShot comes back only when it can show the new picture.
+- **Copy without opening the editor.** Press `Cmd+Option+5` on Mac or `Ctrl+Alt+5` on Windows and Linux, select a region, then paste it where you need it. Add `Shift` to open Quick Access instead.
+- **Adjust before you capture.** In **Settings > Capture**, set **Region selection** to **Adjust**. Move the box, drag its edges or type its size, then press `Enter`.
+- **Choose a monitor.** Windows used to combine every screen. After updating, press `Ctrl+Alt+1` with **Fullscreen** set to **Ask** to pick one display or take them all.
+- **Compare up close.** Zoom in and slide the divider. Areas hidden in one picture stay hidden in both. See the [v2.1.0 release notes](https://github.com/redf0x1/ohmyshot-releases/releases/tag/v2.1.0).
+
+### v2.0.2 Highlights
+
 - **Callouts like in PDF apps** — Press on the thing you want to point at, drag to where the text goes, let go and type. The bubble and its pointer are one smooth shape.
 - **Storyboards your way** — Set the frame and the gaps between shots, down to zero, switch the arrows off, and choose the size of the titles.
 - **Exact quick drags** — A fast drag selects exactly from where you pressed to where you let go. See the [v2.0.2 release notes](https://github.com/redf0x1/ohmyshot-releases/releases/tag/v2.0.2).
@@ -75,7 +81,7 @@ Capture your screen, mark what matters and hide private details before sharing. 
 - 📸 Screenshot capture (full screen, region, window)
 - 📜 Scrolling screenshot (auto-stitching)
 - 🌐 Screen translation
-- 🎥 GIF screen recording
+- 🎥 GIF and MP4 screen recording
 - 🎨 Beautiful backgrounds, gradients, borders, shadows
 - ✏️ 10+ annotation tools (arrow, text, rectangle, circle, line, freehand, blur, highlighter, numbering, callout)
 - 🗂️ Annotation layers panel
@@ -113,7 +119,8 @@ These are the defaults. Check **Settings > Shortcuts** for your current keys.
 | Capture region | `Cmd+Option+2` | `Ctrl+Alt+2` |
 | Capture window | `Cmd+Option+3` | `Ctrl+Alt+3` |
 | Copy text from screen | `Cmd+Option+4` | `Ctrl+Alt+4` |
-| Quick Access | `Cmd+Option+5` | `Ctrl+Alt+5` |
+| Region to clipboard | `Cmd+Option+5` | `Ctrl+Alt+5` |
+| Quick Access | `Cmd+Option+Shift+5` | `Ctrl+Alt+Shift+5` |
 | Open Studio | `Cmd+Option+6` | `Ctrl+Alt+6` |
 | Translate screen text | `Cmd+Option+7` | `Ctrl+Alt+7` |
 | Scrolling capture | `Cmd+Option+8` | `Ctrl+Alt+8` |
@@ -123,14 +130,14 @@ These are the defaults. Check **Settings > Shortcuts** for your current keys.
 
 ## Download
 
-### Latest Release: v2.0.2
+### Latest Release: v2.1.0
 
 | Platform | Download |
 |----------|----------|
-| macOS (Universal — Apple Silicon & Intel) | [GitHub](https://github.com/redf0x1/ohmyshot-releases/releases/download/v2.0.2/OhMyShot_2.0.2_universal.dmg) · [CDN](https://dl.ohmyshot.app/v2.0.2/OhMyShot_2.0.2_universal.dmg) |
-| Windows (Installer) | [GitHub](https://github.com/redf0x1/ohmyshot-releases/releases/download/v2.0.2/OhMyShot_2.0.2_x64-setup.exe) · [CDN](https://dl.ohmyshot.app/v2.0.2/OhMyShot_2.0.2_x64-setup.exe) |
-| Linux (AppImage) | [GitHub](https://github.com/redf0x1/ohmyshot-releases/releases/download/v2.0.2/OhMyShot_2.0.2_amd64.AppImage) · [CDN](https://dl.ohmyshot.app/v2.0.2/OhMyShot_2.0.2_amd64.AppImage) |
-| Linux (Debian/Ubuntu) | [GitHub](https://github.com/redf0x1/ohmyshot-releases/releases/download/v2.0.2/OhMyShot_2.0.2_amd64.deb) · [CDN](https://dl.ohmyshot.app/v2.0.2/OhMyShot_2.0.2_amd64.deb) |
+| macOS (Universal — Apple Silicon & Intel) | [GitHub](https://github.com/redf0x1/ohmyshot-releases/releases/download/v2.1.0/OhMyShot_2.1.0_universal.dmg) · [CDN](https://dl.ohmyshot.app/v2.1.0/OhMyShot_2.1.0_universal.dmg) |
+| Windows (Installer) | [GitHub](https://github.com/redf0x1/ohmyshot-releases/releases/download/v2.1.0/OhMyShot_2.1.0_x64-setup.exe) · [CDN](https://dl.ohmyshot.app/v2.1.0/OhMyShot_2.1.0_x64-setup.exe) |
+| Linux (AppImage) | [GitHub](https://github.com/redf0x1/ohmyshot-releases/releases/download/v2.1.0/OhMyShot_2.1.0_amd64.AppImage) · [CDN](https://dl.ohmyshot.app/v2.1.0/OhMyShot_2.1.0_amd64.AppImage) |
+| Linux (Debian/Ubuntu) | [GitHub](https://github.com/redf0x1/ohmyshot-releases/releases/download/v2.1.0/OhMyShot_2.1.0_amd64.deb) · [CDN](https://dl.ohmyshot.app/v2.1.0/OhMyShot_2.1.0_amd64.deb) |
 
 > ⚠️ **Windows safety**: A SmartScreen reputation warning is different from an antivirus threat alert. If Windows Security reports a threat, do not bypass it or add an exclusion; see [issue #97](https://github.com/redf0x1/ohmyshot-releases/issues/97).
 
@@ -141,13 +148,7 @@ These are the defaults. Check **Settings > Shortcuts** for your current keys.
 #### macOS
 1. Download the `.dmg` file
 2. Open and drag OhMyShot to Applications
-3. If macOS shows "The application can't be opened":
-  1. **Terminal (Recommended)**: Open Terminal and run:
-    ```bash
-    xattr -cr /Applications/OhMyShot.app
-    ```
-  2. **Right-click**: Right-click the app → Open → Open
-  3. **System Settings**: Go to System Settings → Privacy & Security → click "Open Anyway"
+3. Open OhMyShot from Applications. When prompted, allow screen recording in System Settings so OhMyShot can capture your screen.
 
 #### Windows
 1. Download the `.exe` installer
@@ -157,11 +158,11 @@ These are the defaults. Check **Settings > Shortcuts** for your current keys.
 #### Linux
 ```bash
 # Debian/Ubuntu
-sudo dpkg -i OhMyShot_2.0.2_amd64.deb
+sudo dpkg -i OhMyShot_2.1.0_amd64.deb
 
 # AppImage
-chmod +x OhMyShot_2.0.2_amd64.AppImage
-./OhMyShot_2.0.2_amd64.AppImage
+chmod +x OhMyShot_2.1.0_amd64.AppImage
+./OhMyShot_2.1.0_amd64.AppImage
 ```
 
 ## Privacy
